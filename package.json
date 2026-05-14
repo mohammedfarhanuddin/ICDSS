@@ -1,12 +1,8 @@
 {
-  "dependencies": {
-    "html2canvas": "^1.4.1",
-    "jspdf": "^4.2.0",
-    "lucide-react": "^0.575.0"
-  },
-  "devDependencies": {
-    "autoprefixer": "^10.4.24",
-    "postcss": "^8.5.6",
-    "tailwindcss": "^4.2.1"
+  "name": "icdss-root",
+  "private": true,
+  "scripts": {
+    "install-all": "npm install && cd frontend && npm install",
+    "build": "cd frontend && npm install && npm run build"
   }
 }
