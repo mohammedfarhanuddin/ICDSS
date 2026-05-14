@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, AreaChart, Area, ReferenceLine } from 'recharts';
 import { Activity, HeartPulse, AlertCircle, ArrowLeft } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 export default function PatientDashboard({ patientId, onBack }) {
   const [data, setData] = useState(null);
@@ -9,7 +10,7 @@ export default function PatientDashboard({ patientId, onBack }) {
   useEffect(() => {
     const fetchAnalytics = async () => {
       try {
-        const res = await fetch(`http://localhost:5000/patient/${patientId}/analytics`);
+        const res = await fetch(`${API_BASE_URL}/patient/${patientId}/analytics`);
         const json = await res.json();
         setData(json);
       } catch (err) {

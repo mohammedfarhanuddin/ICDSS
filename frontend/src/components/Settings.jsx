@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Shield, User, Bell, Database, Check } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 export default function Settings({ doctorId, doctorName, onUpdateDoctor }) {
   const [name, setName] = useState(doctorName || '');
@@ -17,7 +18,7 @@ export default function Settings({ doctorId, doctorName, onUpdateDoctor }) {
       localStorage.setItem('clinicName', clinicName);
       
       // Save doctor name to DB
-      const res = await fetch(`http://localhost:5000/doctor/${doctorId}`, {
+      const res = await fetch(`${API_BASE_URL}/doctor/${doctorId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name })

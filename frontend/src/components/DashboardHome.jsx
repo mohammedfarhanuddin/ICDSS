@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Users, Activity, HeartPulse, FileText } from 'lucide-react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
+import { API_BASE_URL } from '../config';
 
 export default function DashboardHome({ onStart, doctorId }) {
   const [dashboardData, setDashboardData] = useState({
@@ -16,7 +17,7 @@ export default function DashboardHome({ onStart, doctorId }) {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const res = await fetch(`http://localhost:5000/dashboard-stats/${doctorId}`);
+        const res = await fetch(`${API_BASE_URL}/dashboard-stats/${doctorId}`);
         const data = await res.json();
         setDashboardData(data);
       } catch (err) {

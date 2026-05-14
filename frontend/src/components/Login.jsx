@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Heart, User, Lock, Mail } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 export default function Login({ onLogin }) {
   const [isRegistering, setIsRegistering] = useState(false);
@@ -10,7 +11,7 @@ export default function Login({ onLogin }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError(''); setMsg('');
-    const endpoint = isRegistering ? 'http://localhost:5000/register' : 'http://localhost:5000/login';
+    const endpoint = isRegistering ? `${API_BASE_URL}/register` : `${API_BASE_URL}/login`;
     
     try {
       const res = await fetch(endpoint, {

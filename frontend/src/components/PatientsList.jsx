@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Users, UserPlus, Activity, Clock } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 export default function PatientsList({ doctorId, onAssess, onViewAnalytics }) {
   const [patients, setPatients] = useState([]);
@@ -9,7 +10,7 @@ export default function PatientsList({ doctorId, onAssess, onViewAnalytics }) {
 
   const fetchPatients = async () => {
     try {
-      const res = await fetch(`http://localhost:5000/patients/${doctorId}`);
+      const res = await fetch(`${API_BASE_URL}/patients/${doctorId}`);
       const data = await res.json();
       setPatients(data);
     } catch (err) {
@@ -26,7 +27,7 @@ export default function PatientsList({ doctorId, onAssess, onViewAnalytics }) {
   const handleCreatePatient = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch('http://localhost:5000/patients', {
+      const res = await fetch(`${API_BASE_URL}/patients`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...formData, doctor_id: doctorId })

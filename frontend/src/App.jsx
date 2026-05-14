@@ -8,6 +8,7 @@ import Settings from './components/Settings';
 import PatientsList from './components/PatientsList';
 import PatientDashboard from './components/PatientDashboard';
 import Login from './components/Login'; // Import Login!
+import { API_BASE_URL } from './config';
 
 export default function App() {
   const [user, setUser] = useState(null); // Tracks the logged-in doctor
@@ -33,7 +34,7 @@ export default function App() {
         patient_id: selectedPatient?.id 
       };
       
-      const response = await fetch('http://localhost:5000/predict', {
+      const response = await fetch(`${API_BASE_URL}/predict`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)

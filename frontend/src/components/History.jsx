@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Clock, Search, Filter, Activity } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 export default function History({ doctorId }) {
   const [pastAssessments, setPastAssessments] = useState([]);
@@ -9,7 +10,7 @@ export default function History({ doctorId }) {
   useEffect(() => {
     const fetchHistory = async () => {
       try {
-        const res = await fetch(`http://localhost:5000/history/${doctorId}`);
+        const res = await fetch(`${API_BASE_URL}/history/${doctorId}`);
         const data = await res.json();
         setPastAssessments(data);
       } catch (err) {
